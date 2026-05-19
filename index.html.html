@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Sayang! ✨❤️</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffe5ec, #ffc6ff, #e8dbfc);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --primary-pink: #ff7096;
+            --accent-gold: #b5838d;
+            --text-dark: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 1. HALAMAN PEMBUKA (GATE SCREEN) --- */
+        #gate-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #ffffff, #ffe5ec);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gate-loader {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            position: relative;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 112, 150, 0.1);
+        }
+
+        .gate-loader i {
+            color: var(--primary-pink);
+            font-size: 2.5rem;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        .gate-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .receiver-gate-name {
+            font-family: 'Caveat', cursive;
+            font-size: 4rem;
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            line-height: 1;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        .open-btn {
+            padding: 15px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: white;
+            background: linear-gradient(45deg, #ff7096, #ff85a1);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 112, 150, 0.4);
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 1.1s;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 112, 150, 0.6);
+        }
+
+        /* --- 2. KONTEN UTAMA --- */
+        #main-content {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 2s cubic-bezier(0.2, 1, 0.2, 1);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            display: none;
+        }
+
+        #main-content.reveal {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 45px 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* Countdown Area */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 112, 150, 0.2);
+        }
+        
+        .countdown-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-segment {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary-pink);
+        }
+
+        .time-segment span {
+            display: block;
+            font-size: 0.7rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* Ucapan Utama */
+        .main-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .receiver-main-name {
+            font-family: 'Caveat', cursive;
+            font-size: 4.5rem;
+            color: var(--primary-pink);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        /* Typing Container */
+        .typing-box {
+            min-height: 100px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .typing-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+            font-style: italic;
+        }
+
+        /* --- 3. SLIDESHOW MEMORI --- */
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 35px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 5px solid white;
+        }
+
+        .slide-photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+        }
+
+        .slide-photo.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Doa & Harapan */
+        .wishes-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        /* Penutup Custom */
+        .closing-signature {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            color: var(--primary-pink);
+            margin-top: 20px;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* --- 4. BACKSOUND CONTROLLER --- */
+        .audio-wrapper {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+
+        .audio-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-pink);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn.playing {
+            animation: rotateDisk 4s linear infinite;
+        }
+
+        /* --- 5. DEKORASI ANIMASI & CANVAS --- */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .floating-bubble {
+            position: fixed;
+            bottom: -60px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+        }
+
+        /* Keyframes standard */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 112, 150, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(255, 112, 150, 0); }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes rotateDisk {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 480px) {
+            .receiver-gate-name { font-size: 3.2rem; }
+            .receiver-main-name { font-size: 3.6rem; }
+            .gallery-container { height: 280px; }
+            .main-card { padding: 35px 20px; }
+            .typing-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Hujan Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- BACKSOUND MUSIK -->
+    <!-- Catatan: Menggunakan musik instrumental romantis bawaan gratis (bisa diganti URL mp3-nya jika punya link sendiri) -->
+    <div class="audio-wrapper">
+        <audio id="birthday-track" loop>
+            <source src="https://docs.google.com/uc?export=download&id=1G-9sLW7kDnpJzq6k_lzAQj14q7LpPwCl" type="audio/mpeg">
+        </audio>
+        <button class="audio-btn" id="audio-control-btn" onclick="toggleAudio()" style="display: none;">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <!-- ================= 1. SCREEN PEMBUKA ================= -->
+    <div id="gate-screen">
+        <div class="gate-loader">
+            <i class="fas fa-heart"></i>
+        </div>
+        <h2 class="gate-title">Ada Bingkisan manis nih untukmu</h2>
+        <!-- ✏️ KUSTOMISASI: Ubah Nama Penerima di Sini -->
+        <h1 class="receiver-gate-name"> Siti Kotijatul Asna ❤️</h1>
+        <button class="open-btn" onclick="unlockSurprise()">
+            Buka Pesan <i class="fas fa-envelope-open-heart" style="margin-left: 8px;"></i>
+        </button>
+    </div>
+
+    <!-- ================= 2. KONTEN UTAMA (TERSEMBUNYI AWAL) ================= -->
+    <div id="main-content">
+        <div class="main-card">
+            
+            <!-- KEJUTAN COUNTDOWN (Waktu Berlalu Sejak Ulang Tahun Hari Ini) -->
+            <div class="countdown-box">
+                <p class="countdown-title">Momen Kebahagiaanmu Dimulai</p>
+                <div class="timer" id="live-timer">
+                    <div class="time-segment"><span id="hours">00</span>Jam</div>
+                    <div class="time-segment"><span id="minutes">00</span>Menit</div>
+                    <div class="time-segment"><span id="seconds">00</span>Detik</div>
+                </div>
+            </div>
+
+            <p class="main-title">Selamat Ulang Tahun Cayang</p>
+            <!-- ✏️ KUSTOMISASI: Ubah Nama Penerima Utama di Sini -->
+            <h1 class="receiver-main-name"> Siti Kotijatul Asna ✨</h1>
+
+            <!-- EFEK TYPING TEXT -->
+            <div class="typing-box">
+                <span class="typing-text" id="typed-message"></span>
+            </div>
+
+            <!-- SLIDESHOW FOTO KENANGAN -->
+            <!-- ✏️ KUSTOMISASI: Ganti link gambar di bawah ini dengan foto-foto kenangan kalian -->
+            <div class="gallery-container">
+                <img src="https://res.cloudinary.com/dkmqatjcg/image/upload/v1779165149/IMG-20251009-WA0023_hzt8ov.jpg" class="slide-photo active" alt="Kenangan 1">
+                <img src="https://res.cloudinary.com/dkmqatjcg/image/upload/v1779165150/IMG-20260409-WA0030_ivx8zg.jpg" class="slide-photo" alt="Kenangan 2">
+                <img src="https://res.cloudinary.com/dkmqatjcg/image/upload/v1779165149/IMG-20260508-WA0035_rtu8zy.jpg" class="slide-photo" alt="Kenangan 3">
+				<img src="https://res.cloudinary.com/dkmqatjcg/image/upload/v1779165219/20250925_051113_x89xaf.jpg" class="slide-photo" alt="Kenangan 4">
+				<img src="https://res.cloudinary.com/dkmqatjcg/image/upload/v1779165220/IMG20260203165329_cuwqlx.jpg" class="slide-photo" alt="Kenangan 5">
+            </div>
+
+            <!-- DOA DAN HARAPAN -->
+            <div class="wishes-text">
+                <p>Di usiamu yang baru ini, aku berdoa agar setiap langkahmu selalu dipeluk oleh kebahagiaan, setiap impianmu didekatkan oleh takdir baik, dan senyum indahmu tidak pernah memudar dari wajahmu.</p>
+                <br>
+                <p>Terima kasih telah menjadi sosok yang luar biasa tangguh, penyayang, dan membawa begitu banyak warna ke dalam hidupku ini.</p>
+            </div>
+
+            <!-- BAGIAN PENUTUP ROMANTIS -->
+            <h3 class="closing-signature">"Terima kasih Sayang sudah hadir di hidupku. BY SAGA."</h3>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- ✏️ KUSTOMISASI KATA-KATA UCAPAN (EFEK MENGETIK) ---
+        const pesanRomantis = "Hari ini dunia merayakan lahirnya jiwa yang paling indah. Seseorang yang kehadirannya selalu menenangkan dan tawanya selalu meluluhkan hati. Aku ingin menjadi salah satu orang yang mengingatkanmu betapa berharganya dirimu bagi dunia ini, terkhusus bagiku...";
+
+        // --- 1. PROSES BUKA PESAN KEJUTAN ---
+        function unlockSurprise() {
+            const gate = document.getElementById('gate-screen');
+            const main = document.getElementById('main-content');
+            const audioBtn = document.getElementById('audio-control-btn');
+            
+            // Sembunyikan gate dengan efek transisi pudar dan geser
+            gate.style.opacity = '0';
+            gate.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                gate.style.display = 'none';
+                main.style.display = 'block';
+                
+                // Trigger animasi masuk konten utama
+                setTimeout(() => {
+                    main.classList.add('reveal');
+                }, 50);
+            }, 1000);
+
+            // Putar Musik Otomatis
+            const track = document.getElementById('birthday-track');
+            track.play().then(() => {
+                audioBtn.classList.add('playing');
+            }).catch(e => console.log("Autoplay ditahan browser. Menunggu klik manual tombol musik."));
+            
+            audioBtn.style.display = 'flex';
+
+            // Jalankan seluruh ornamen animasi
+            startTyping();
+            startGallery();
+            triggerConfetti();
+            startLiveTimer();
+            setInterval(generateFloatingElements, 450); // Balon & Hati melayang berkala
+        }
+
+        // --- 2. CONTROLLER AUDIO (PLAY / PAUSE) ---
+        function toggleAudio() {
+            const track = document.getElementById('birthday-track');
+            const btn = document.getElementById('audio-control-btn');
+            
+            if (track.paused) {
+                track.play();
+                btn.classList.add('playing');
+                btn.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                track.pause();
+                btn.classList.remove('playing');
+                btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        }
+
+        // --- 3. ANIMASI TEKS MENGETIK (TYPING EFFECT) ---
+        function startTyping() {
+            let i = 0;
+            const target = document.getElementById('typed-message');
+            
+            function type() {
+                if (i < pesanRomantis.length) {
+                    target.innerHTML += pesanRomantis.charAt(i);
+                    i++;
+                    setTimeout(type, 55); // Kecepatan ketik per milidetik
+                }
+            }
+            type();
+        }
+
+        // --- 4. ANIMASI SLIDESHOW FOTO TRANSISI HALUS ---
+        function startGallery() {
+            const photos = document.querySelectorAll('.slide-photo');
+            let current = 0;
+
+            setInterval(() => {
+                photos[current].classList.remove('active');
+                current = (current + 1) % photos.length;
+                photos[current].classList.add('active');
+            }, 3500); // Pergantian foto setiap 3.5 detik
+        }
+
+        // --- 5. TIMER LIVE (MENGHITUNG WAKTU HARI INI) ---
+        function startLiveTimer() {
+            const startHour = new Date();
+            startHour.setHours(0,0,0,0); // Hitung sejak pukul 00:00 hari ini
+
+            function updateTimer() {
+                const now = new Date();
+                const diff = now - startHour;
+
+                const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('hours').innerText = hrs < 10 ? '0' + hrs : hrs;
+                document.getElementById('minutes').innerText = mins < 10 ? '0' + mins : mins;
+                document.getElementById('seconds').innerText = secs < 10 ? '0' + secs : secs;
+            }
+            setInterval(updateTimer, 1000);
+        }
+
+        // --- 6. ANIMASI BALON & HATI MELAYANG ---
+        function generateFloatingElements() {
+            const icons = ['🎈', '❤️', '✨', '🌸', '💖'];
+            const bubble = document.createElement('div');
+            bubble.classList.add('floating-bubble');
+            
+            bubble.innerText = icons[Math.floor(Math.random() * icons.length)];
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.fontSize = Math.random() * (35 - 18) + 18 + 'px';
+            
+            const duration = Math.random() * (8 - 4) + 4; // Durasi melayang ke atas
+            bubble.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(bubble);
+
+            setTimeout(() => {
+                bubble.remove();
+            }, duration * 1000);
+        }
+
+        // --- 7. LUXURY RAIN CONFETTI SYSTEM (CANVAS) ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+
+            const palette = ['#ff7096', '#ff85a1', '#fbb1bd', '#ffd166', '#a3c4f3', '#ffc6ff'];
+            const particleCount = 120;
+            const particles = [];
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * (10 - 5) + 5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    speedX: Math.random() * 2 - 1,
+                    speedY: Math.random() * 3 + 2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 3 - 1.5
+                });
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach((p) => {
+                    ctx.save();
+                    ctx.translate(p.x + p.size/2, p.y + p.size/2);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y > canvas.height) {
+                        p.y = -20;
+                        p.x = Math.random() * canvas.width;
+                    }
+                });
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+    </script>
+</body>
+</html>
